@@ -267,6 +267,9 @@
   <button class="btn btn-secondary" style="font-size:18px;padding:14px;background:#fffbeb;border-color:#d97706;color:#92400e" onclick="startExamWords()">
     📝 מילים למבחן 05.2026
   </button>
+  <button class="btn btn-secondary" style="font-size:18px;padding:14px;background:#fffbeb;border-color:#d97706;color:#92400e" onclick="startExamWords1812()">
+    📝 מילים למבחן 18.12.26
+  </button>
   <!-- Worksheet Scanner - START -->
   <button class="btn btn-secondary" style="font-size:18px;padding:14px" onclick="wsOpenScan()">
     📷 סריקת דף עבודה
@@ -566,6 +569,70 @@
   </div>
 </div>
 
+<!-- ===== SCREEN: EXAM WORDS 18.12.26 (student) ===== -->
+<div id="screen-exam-words-1812" class="screen">
+  <div class="header">
+    <button class="back-btn" onclick="quitExamWords1812()">←</button>
+    <div style="flex:1">
+      <div class="progress-bar"><div class="progress-fill" id="ew1812-progress"></div></div>
+      <div class="progress-info">
+        <span id="ew1812-counter">1/10</span>
+        <span id="ew1812-score">✅ 0 | ❌ 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card pop" id="ew1812-card">
+    <div class="question-label">📝 מילים למבחן 18.12.26</div>
+    <div style="font-size:13px;opacity:0.8;margin-bottom:8px">מה הפירוש בעברית של המילה?</div>
+    <div class="question-word" id="ew1812-english-word">beautiful</div>
+    <div class="audio-row" style="margin-top:10px">
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.25);color:white;width:auto;border:none;font-size:15px"
+        onclick="speakText(document.getElementById('ew1812-english-word').textContent)">🔊 השמיעי את המילה</button>
+    </div>
+    <div style="font-size:12px;opacity:0.65;margin-top:8px">כתבי את הפירוש בעברית בשדה למטה</div>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="ew1812-input" dir="rtl"
+      style="direction:rtl;text-align:right;background:white;color:#1e1b4b;-webkit-text-fill-color:#1e1b4b;font-size:18px"
+      placeholder="כתבי את הפירוש בעברית..."
+      onkeydown="if(event.key==='Enter') checkExamAnswer1812()">
+  </div>
+  <button class="btn btn-primary" onclick="checkExamAnswer1812()">✓ בדיקה</button>
+  <div id="ew1812-feedback" style="display:none;text-align:center;padding:12px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.6"></div>
+</div>
+
+<!-- ===== SCREEN: PARENT EXAM WORDS 18.12.26 MANAGEMENT ===== -->
+<div id="screen-exam-words-1812-parent" class="screen">
+  <div class="header">
+    <button class="back-btn" onclick="showScreen('screen-parent')">←</button>
+    <h2>📝 מילים למבחן 18.12.26</h2>
+    <button class="btn btn-sm btn-primary" style="width:auto;margin-right:auto" onclick="openEWForm1812(null)">+ הוסף</button>
+  </div>
+
+  <div style="font-size:13px;color:var(--muted);padding:0 4px" id="ew1812-parent-count">אין מילים עדיין</div>
+  <div class="word-list" id="ew1812-parent-list"></div>
+
+  <div id="ew1812-form-card" class="card" style="display:none;gap:14px;flex-direction:column">
+    <div style="font-weight:700;color:var(--primary)" id="ew1812-form-title">הוספת מילה חדשה</div>
+    <div class="form-group">
+      <label>מילה באנגלית</label>
+      <input type="text" id="ew1812-form-english" placeholder="beautiful" dir="ltr" style="direction:ltr;text-align:left"
+        onkeydown="if(event.key==='Enter') document.getElementById('ew1812-form-hebrew').focus()">
+    </div>
+    <div class="form-group">
+      <label>פירוש בעברית <span style="font-weight:400;color:var(--muted);font-size:12px">(אפשר כמה חלופות מופרדות בפסיק)</span></label>
+      <input type="text" id="ew1812-form-hebrew" placeholder="יפה, נאה" dir="rtl" style="direction:rtl;text-align:right"
+        onkeydown="if(event.key==='Enter') saveEWWord1812()">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="saveEWWord1812()">💾 שמור</button>
+      <button class="btn btn-muted" style="flex:0;width:auto;padding:12px 20px" onclick="closeEWForm1812()">ביטול</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== SCREEN: PARENT HOME ===== -->
 <div id="screen-parent" class="screen">
   <div class="header">
@@ -594,6 +661,7 @@
   <button class="btn btn-primary" onclick="showReport(todayStr())">📊 דו"ח יומי מלא</button>
   <button class="btn btn-secondary" onclick="showScreen('screen-words')">📚 ניהול מילים</button>
   <button class="btn btn-secondary" style="background:#fffbeb;border-color:#d97706;color:#92400e" onclick="showExamWordsParent()">📝 מילים למבחן 05.2026</button>
+  <button class="btn btn-secondary" style="background:#fffbeb;border-color:#d97706;color:#92400e" onclick="showExamWordsParent1812()">📝 מילים למבחן 18.12.26</button>
   <button class="btn btn-secondary" onclick="showScreen('screen-settings')">⚙️ הגדרות</button>
   <button class="btn btn-secondary" style="font-size:14px;color:var(--muted);border-color:var(--border)" onclick="doParentSync(this)">☁️ סנכרן עם הענן</button>
 </div>
@@ -967,6 +1035,8 @@ const KEYS = {
   USERS: 'eg_users',
   DAILY_ACT: 'eg_daily_act',
   EXAM_WORDS: 'eg_exam_words',
+  EXAM_WORDS_1812: 'eg_exam_words_1812',
+  EXAM_WORDS_1812_VERSION: 'eg_exam_words_1812_version',
   VOCAB_VERSION: 'eg_vocab_version',
   SESSION_CONFIG_VERSION: 'eg_session_config_version',
   // Worksheet Scanner - START
@@ -980,6 +1050,8 @@ function getUsers() { return load(KEYS.USERS, []); }
 function saveUsersData(u) { save(KEYS.USERS, u); }
 function getExamWords() { return load(KEYS.EXAM_WORDS, []); }
 function saveExamWords(arr) { save(KEYS.EXAM_WORDS, arr); }
+function getExamWords1812() { return load(KEYS.EXAM_WORDS_1812, []); }
+function saveExamWords1812(arr) { save(KEYS.EXAM_WORDS_1812, arr); }
 
 // Permanent login — always works, independent of any stored/cloud users,
 // so there's no need to go through setup again on a new device or after reset.
@@ -996,6 +1068,7 @@ function doLogin() {
     document.getElementById('login-password').value = '';
     document.getElementById('login-error').style.display = 'none';
     initWords();
+    initExamWords1812();
     showScreen('screen-home');
     return;
   }
@@ -1009,6 +1082,7 @@ function doLogin() {
     document.getElementById('login-password').value = '';
     document.getElementById('login-error').style.display = 'none';
     initWords();
+    initExamWords1812();
     if (user.role === 'parent') {
       renderParentDashboard();
       showScreen('screen-parent');
@@ -1340,6 +1414,92 @@ function migrateSessionConfig() {
   s.sessionLen = 100;
   saveSettings(s);
   save(KEYS.SESSION_CONFIG_VERSION, SESSION_CONFIG_VERSION);
+}
+
+// ═══════════════════════════════════════════
+//  EXAM WORDS 18.12.26 — default vocabulary (65 words/phrases)
+//  Each entry supports multiple accepted Hebrew translations.
+// ═══════════════════════════════════════════
+
+const EXAM_WORDS_1812_VERSION = 'examwords1812-2026-12-18-v1';
+
+const EXAM_WORDS_1812_DEFAULT = [
+  { english: "accommodation", hebrew: ["מקום לינה"] },
+  { english: "angry", hebrew: ["כועס"] },
+  { english: "apart from", hebrew: ["מלבד"] },
+  { english: "apply", hebrew: ["להגיש בקשה"] },
+  { english: "approve (of)", hebrew: ["לאשר", "לתמוך ב־", "להסכים ל־"] },
+  { english: "basic", hebrew: ["בסיסי"] },
+  { english: "be willing to", hebrew: ["להיות מוכן ל־"] },
+  { english: "broad", hebrew: ["רחב"] },
+  { english: "budget", hebrew: ["תקציב"] },
+  { english: "by", hebrew: ["על ידי", "באמצעות", "ליד"] },
+  { english: "café", hebrew: ["בית קפה"] },
+  { english: "catch someone's attention", hebrew: ["למשוך את תשומת לבו של מישהו", "למשוך תשומת לב"] },
+  { english: "commit", hebrew: ["להתחייב"] },
+  { english: "construction", hebrew: ["בנייה"] },
+  { english: "contribute", hebrew: ["לתרום"] },
+  { english: "contribution", hebrew: ["תרומה"] },
+  { english: "curly", hebrew: ["מתולתל"] },
+  { english: "do one's best", hebrew: ["לעשות כמיטב יכולתו"] },
+  { english: "don't mind", hebrew: ["לא אכפת", "אין התנגדות", "לא אכפת לי"] },
+  { english: "driver's license", hebrew: ["רישיון נהיגה"] },
+  { english: "estimate", hebrew: ["להעריך", "לאמוד"] },
+  { english: "experience (n)", hebrew: ["חוויה", "ניסיון"] },
+  { english: "face (v)", hebrew: ["להתמודד עם", "לפנות אל"] },
+  { english: "favor (n)", hebrew: ["טובה", "עזרה"] },
+  { english: "file (n)", hebrew: ["קובץ", "תיק", "תיקייה"] },
+  { english: "I suppose", hebrew: ["אני מניח", "אני מניח ש־"] },
+  { english: "identity", hebrew: ["זהות"] },
+  { english: "income", hebrew: ["הכנסה"] },
+  { english: "individual (n)", hebrew: ["אדם", "פרט", "יחיד"] },
+  { english: "intend", hebrew: ["להתכוון"] },
+  { english: "keep in touch", hebrew: ["לשמור על קשר"] },
+  { english: "kindness", hebrew: ["טוב לב", "אדיבות"] },
+  { english: "leisure", hebrew: ["פנאי"] },
+  { english: "link (n)", hebrew: ["קישור", "קשר"] },
+  { english: "near", hebrew: ["קרוב"] },
+  { english: "organizer", hebrew: ["מארגן"] },
+  { english: "package (n)", hebrew: ["חבילה"] },
+  { english: "payment", hebrew: ["תשלום"] },
+  { english: "program (n)", hebrew: ["תוכנית"] },
+  { english: "receipt", hebrew: ["קבלה"] },
+  { english: "represent", hebrew: ["לייצג"] },
+  { english: "reward (n)", hebrew: ["פרס", "תגמול"] },
+  { english: "seek", hebrew: ["לחפש"] },
+  { english: "service (n)", hebrew: ["שירות"] },
+  { english: "since", hebrew: ["מכיוון ש־", "מאז", "כיוון ש־"] },
+  { english: "slim", hebrew: ["רזה", "דק"] },
+  { english: "spare (adj)", hebrew: ["נוסף", "פנוי", "רזרבי"] },
+  { english: "stay (v)", hebrew: ["לשהות", "להישאר"] },
+  { english: "stop (from)", hebrew: ["למנוע מ־"] },
+  { english: "stranger", hebrew: ["אדם זר", "זר", "אדם לא מוכר"] },
+  { english: "stress (n)", hebrew: ["לחץ", "מתח"] },
+  { english: "successfully", hebrew: ["בהצלחה"] },
+  { english: "surround", hebrew: ["להקיף"] },
+  { english: "the sights", hebrew: ["אתרי תיירות"] },
+  { english: "tire (n)", hebrew: ["צמיג"] },
+  { english: "top (adj)", hebrew: ["מוביל", "עליון"] },
+  { english: "treat (v)", hebrew: ["לטפל", "להתייחס"] },
+  { english: "vegetarian", hebrew: ["צמחוני"] },
+  { english: "vehicle", hebrew: ["כלי רכב"] },
+  { english: "wallet", hebrew: ["ארנק"] },
+  { english: "whether", hebrew: ["האם"] },
+  { english: "widely", hebrew: ["באופן נרחב"] },
+  { english: "would rather", hebrew: ["מעדיף"] },
+  { english: "wrap (v)", hebrew: ["לעטוף"] },
+  { english: "youth (n)", hebrew: ["נוער"] },
+];
+
+// Seeds the 18.12.26 exam-word list once per version. Parents can then
+// freely add/edit/delete without their changes being overwritten on
+// subsequent logins, since the version guard only re-seeds on a bump.
+function initExamWords1812() {
+  const storedVersion = load(KEYS.EXAM_WORDS_1812_VERSION, null);
+  if (storedVersion !== EXAM_WORDS_1812_VERSION) {
+    saveExamWords1812(EXAM_WORDS_1812_DEFAULT.map(w => ({ english: w.english, hebrew: [...w.hebrew] })));
+    save(KEYS.EXAM_WORDS_1812_VERSION, EXAM_WORDS_1812_VERSION);
+  }
 }
 
 // ═══════════════════════════════════════════
@@ -2055,6 +2215,7 @@ function startNextSession() {
   else if (lastGameMode === 'unseen') startUnseen();
   else if (lastGameMode === 'superlative') startSup();
   else if (lastGameMode === 'exam-words') startExamWords();
+  else if (lastGameMode === 'exam-words-1812') startExamWords1812();
   else startGame();
 }
 
@@ -2077,6 +2238,7 @@ function scheduleNextSession() {
       else if (lastGameMode === 'unseen') startUnseen();
       else if (lastGameMode === 'superlative') startSup();
       else if (lastGameMode === 'exam-words') startExamWords();
+      else if (lastGameMode === 'exam-words-1812') startExamWords1812();
       else startGame();
     }
   }, 1000);
@@ -2946,6 +3108,212 @@ function deleteEWWord(idx) {
   words.splice(idx, 1);
   saveExamWords(words);
   renderEWParentList();
+}
+
+// ═══════════════════════════════════════════
+//  EXAM WORDS 18.12.26 — מילים למבחן 18.12.26
+// ═══════════════════════════════════════════
+
+let ew1812Queue = [];
+let ew1812OriginalCount = 0;
+let ew1812DoneSet = new Set();
+let ew1812WrongWords = new Set();
+let ew1812WrongCount = 0;
+let ew1812Answered = false;
+let ew1812CurrentWord = null;
+let ew1812EditIdx = -1;
+
+function normalizeHebrewAnswer(s) {
+  return (s || '')
+    .trim()
+    .replace(/־/g, '-')                     // maqaf → regular hyphen (must run before niqqud strip below, whose range also covers maqaf)
+    .replace(/[֑-ׇ]/g, '')            // strip niqqud/cantillation marks
+    .replace(/["'׳״]/g, '')           // strip quotes/gershayim
+    .replace(/\s+/g, ' ');
+}
+
+function startExamWords1812() {
+  const words = getExamWords1812();
+  if (!words.length) {
+    alert('אין מילים למבחן עדיין.\nבקש/י מהורה להוסיף מילים דרך "מילים למבחן 18.12.26" בלוח ההורה.');
+    return;
+  }
+  lastGameMode = 'exam-words-1812';
+  ew1812Queue = shuffle([...words]);
+  ew1812OriginalCount = ew1812Queue.length;
+  ew1812DoneSet = new Set();
+  ew1812WrongWords = new Set();
+  ew1812WrongCount = 0;
+  ew1812Answered = false;
+  showScreen('screen-exam-words-1812');
+  renderExamWord1812();
+}
+
+function renderExamWord1812() {
+  if (ew1812DoneSet.size >= ew1812OriginalCount) { endExamWords1812(); return; }
+  ew1812CurrentWord = ew1812Queue[0];
+  const pct = (ew1812DoneSet.size / ew1812OriginalCount * 100).toFixed(0);
+  document.getElementById('ew1812-progress').style.width = pct + '%';
+  document.getElementById('ew1812-counter').textContent = `${ew1812DoneSet.size + 1}/${ew1812OriginalCount}`;
+  document.getElementById('ew1812-score').textContent = `✅ ${ew1812DoneSet.size} | ❌ ${ew1812WrongCount}`;
+  document.getElementById('ew1812-english-word').textContent = ew1812CurrentWord.english;
+  const input = document.getElementById('ew1812-input');
+  input.value = ''; input.disabled = false;
+  document.getElementById('ew1812-feedback').style.display = 'none';
+  ew1812Answered = false;
+  const card = document.getElementById('ew1812-card');
+  card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  setTimeout(() => input.focus(), 100);
+}
+
+function checkExamAnswer1812() {
+  if (ew1812Answered) return;
+  const input = document.getElementById('ew1812-input');
+  const answer = input.value.trim();
+  if (!answer) return;
+  ew1812Answered = true;
+  input.disabled = true;
+  const alternatives = ew1812CurrentWord.hebrew || [];
+  const normAnswer = normalizeHebrewAnswer(answer);
+  const isCorrect = alternatives.some(h => normalizeHebrewAnswer(h) === normAnswer);
+  const correctDisplay = alternatives.join(' / ');
+  const feedback = document.getElementById('ew1812-feedback');
+  if (isCorrect) {
+    ew1812DoneSet.add(ew1812CurrentWord.english);
+    feedback.style.background = '#d1fae5'; feedback.style.color = '#059669';
+    feedback.textContent = randomPraise() + ' ✔ ' + correctDisplay;
+    feedback.style.display = 'block';
+    speakText(ew1812CurrentWord.english);
+    setTimeout(() => {
+      ew1812Queue.shift();
+      ew1812Answered = false;
+      renderExamWord1812();
+    }, 1600);
+  } else {
+    ew1812WrongCount++;
+    ew1812WrongWords.add(ew1812CurrentWord.english);
+    const w = ew1812Queue.shift();
+    ew1812Queue.push(w);
+    feedback.style.background = '#fee2e2'; feedback.style.color = '#dc2626';
+    feedback.innerHTML = `❌ לא נכון<br>הפירוש הנכון: <strong style="font-size:17px">${correctDisplay}</strong><br><span style="font-size:13px;opacity:0.85">המילה תחזור שוב בהמשך</span>`;
+    feedback.style.display = 'block';
+    setTimeout(() => {
+      ew1812Answered = false;
+      renderExamWord1812();
+    }, 2500);
+  }
+}
+
+function endExamWords1812() {
+  incDailyAct('exam-words-1812');
+  const correctFirst = ew1812OriginalCount - ew1812WrongWords.size;
+  const pct = Math.round(correctFirst / ew1812OriginalCount * 100);
+  showScreen('screen-complete');
+  document.getElementById('complete-pct').textContent = pct + '%';
+  document.getElementById('complete-stars').textContent = pct >= 90 ? '⭐⭐⭐' : pct >= 70 ? '⭐⭐' : '⭐';
+  const msgs = pct >= 90 ? ['מושלם! 🎉', 'את מוכנה למבחן! 🌟'] :
+               pct >= 70 ? ['עבודה טובה! 👏', 'כמעט שם! 🎊'] : ['תמשיכי לתרגל! 💡', 'אל תוותרי! 💪'];
+  document.getElementById('complete-msg').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  document.getElementById('complete-sub').textContent = `${correctFirst} נכון מתוך ${ew1812OriginalCount} מילים — מבחן 18.12.26`;
+  const list = document.getElementById('words-review-list');
+  list.innerHTML = '';
+  getExamWords1812().forEach(w => {
+    const row = document.createElement('div');
+    const wasWrong = ew1812WrongWords.has(w.english);
+    row.className = 'word-row ' + (wasWrong ? 'fail' : 'ok');
+    row.innerHTML = `<span style="direction:ltr;font-weight:600;flex:1">${w.english}</span><span style="color:var(--muted);margin-left:8px">${(w.hebrew || []).join(' / ')}</span><span style="margin-right:8px">${wasWrong ? '❌' : '✅'}</span>`;
+    list.appendChild(row);
+  });
+  scheduleNextSession();
+}
+
+function quitExamWords1812() {
+  if (confirm('לצאת מהמשחק?')) showScreen('screen-home');
+}
+
+// --- Parent exam words 18.12.26 management ---
+
+function showExamWordsParent1812() {
+  closeEWForm1812();
+  renderEWParentList1812();
+  showScreen('screen-exam-words-1812-parent');
+}
+
+function renderEWParentList1812() {
+  const words = getExamWords1812();
+  document.getElementById('ew1812-parent-count').textContent =
+    words.length ? `${words.length} מילים ברשימה` : 'אין מילים עדיין — לחצו "+ הוסף" להתחלה';
+  const list = document.getElementById('ew1812-parent-list');
+  list.innerHTML = '';
+  if (!words.length) {
+    list.innerHTML = '<div class="empty"><div class="icon">📝</div><div>הוסיפו מילים לרשימת המבחן</div></div>';
+    return;
+  }
+  words.forEach((w, i) => {
+    const item = document.createElement('div');
+    item.className = 'word-item';
+    item.innerHTML = `
+      <div class="pair" style="direction:ltr;text-align:left">
+        ${w.english}
+        <span style="direction:rtl;display:block">${(w.hebrew || []).join(' / ')}</span>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" onclick="openEWForm1812(${i})" title="ערוך">✏️</button>
+        <button class="icon-btn" onclick="deleteEWWord1812(${i})" title="מחק">🗑️</button>
+      </div>`;
+    list.appendChild(item);
+  });
+}
+
+function openEWForm1812(idx) {
+  ew1812EditIdx = (idx === null || idx === undefined) ? -1 : idx;
+  const card = document.getElementById('ew1812-form-card');
+  card.style.display = 'flex';
+  if (ew1812EditIdx >= 0) {
+    const w = getExamWords1812()[ew1812EditIdx];
+    document.getElementById('ew1812-form-title').textContent = 'עריכת מילה';
+    document.getElementById('ew1812-form-english').value = w.english;
+    document.getElementById('ew1812-form-hebrew').value = (w.hebrew || []).join(', ');
+  } else {
+    document.getElementById('ew1812-form-title').textContent = 'הוספת מילה חדשה';
+    document.getElementById('ew1812-form-english').value = '';
+    document.getElementById('ew1812-form-hebrew').value = '';
+  }
+  setTimeout(() => document.getElementById('ew1812-form-english').focus(), 100);
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeEWForm1812() {
+  const card = document.getElementById('ew1812-form-card');
+  if (card) card.style.display = 'none';
+  ew1812EditIdx = -1;
+}
+
+function saveEWWord1812() {
+  const eng = document.getElementById('ew1812-form-english').value.trim();
+  const hebRaw = document.getElementById('ew1812-form-hebrew').value.trim();
+  const hebrew = hebRaw.split(',').map(s => s.trim()).filter(Boolean);
+  if (!eng || !hebrew.length) {
+    alert('יש למלא גם מילה באנגלית וגם לפחות פירוש אחד בעברית');
+    return;
+  }
+  const words = getExamWords1812();
+  if (ew1812EditIdx >= 0) {
+    words[ew1812EditIdx] = { english: eng, hebrew };
+  } else {
+    words.push({ english: eng, hebrew });
+  }
+  saveExamWords1812(words);
+  closeEWForm1812();
+  renderEWParentList1812();
+}
+
+function deleteEWWord1812(idx) {
+  if (!confirm('למחוק מילה זו מרשימת המבחן?')) return;
+  const words = getExamWords1812();
+  words.splice(idx, 1);
+  saveExamWords1812(words);
+  renderEWParentList1812();
 }
 
 // ═══════════════════════════════════════════
